@@ -232,8 +232,8 @@
                                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                             </svg>
                         </span>
-                        <a href="mailto:infokenya@actionchildren.or.ke"
-                            class="footer-contact-link">infokenya@actionchildren.or.ke</a>
+                        <a href="mailto:info@actionchildren.or.ke"
+                            class="footer-contact-link">info@actionchildren.or.ke</a>
                     </p>
                     <p class="mb-2 d-flex align-items-center footer-contact-item">
                         <span class="footer-contact-icon me-2">
