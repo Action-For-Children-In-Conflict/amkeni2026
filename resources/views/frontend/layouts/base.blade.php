@@ -58,7 +58,7 @@
 
     <!-- Bootstrap 5 -->
     <link href="{{ asset('frontend/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('frontend/css/styles.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/styles.css') }}?v={{ filemtime(public_path('frontend/css/styles.css')) }}">
     {{-- custom css  --}}
 
 
