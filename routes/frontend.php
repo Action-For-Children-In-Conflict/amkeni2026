@@ -25,6 +25,7 @@ Route::controller(FrontendController::class)->group(function () {
     Route::post('/contact', 'submitContact')->middleware('throttle:10,1')->name('contact.submit');
 
     Route::get('/volunteer', 'volunteer')->name('volunteer');
+    Route::get('/afcic-italia', 'afcicItalia')->name('afcic-italia');
     Route::get('/partner-with-us', 'partner')->name('partner');
     // programs detail
     Route::get('programs/{slug}', 'allprograms')->name('programs.show');

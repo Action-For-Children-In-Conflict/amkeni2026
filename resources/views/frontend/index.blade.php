@@ -7,6 +7,7 @@
     @include('frontend.partials.centers')
     @include('frontend.partials.stories')
     @include('frontend.partials.cta')
+    @include('frontend.inc.afcicitalia')
     @include('frontend.partials.youtube')
     @include('frontend.partials.blog')
     @include('frontend.partials.partners')

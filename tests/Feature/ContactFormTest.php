@@ -39,6 +39,12 @@ class ContactFormTest extends TestCase
             ->assertOk()
             ->assertSee('Start a partnership conversation')
             ->assertSee('value="partner"', false);
+
+        $this->get(route('afcic-italia'))
+            ->assertOk()
+            ->assertSee('The role of the volunteer')
+            ->assertSee('Start here')
+            ->assertSee('https://t.me/+uh1UGPZLFZJmYzY0', false);
     }
 
     public function test_enquiries_from_each_form_are_stored_and_emailed_to_the_contact_address(): void

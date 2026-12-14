@@ -130,6 +130,7 @@
                             <li><a class="dropdown-item" href="{{ route('publication') }}">Publications</a></li>
                             <li><a class="dropdown-item" href="{{ route('events') }}">Events</a></li>
                             <li><a class="dropdown-item" href="{{ route('blogs') }}">Blog</a></li>
+                            <li><a class="dropdown-item" href="{{ route('afcic-italia') }}">AfCiC Italia</a></li>
                         </ul>
                     </li>
 

@@ -248,6 +248,14 @@ class FrontendController extends Controller
         ]);
     }
 
+    public function afcicItalia(): View
+    {
+        return view('frontend.static.afcicItalia', [
+            'pageTitle' => 'AfCiC Italy',
+            'meta_description' => 'Learn how to volunteer with AfCiC Italy in Thika, Kenya, join the Telegram group, attend an orientation call and prepare for your visit.',
+        ]);
+    }
+
     /* Partner with us page */
     public function partner(): View
     {
