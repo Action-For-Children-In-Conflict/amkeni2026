@@ -11,6 +11,8 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
+    --color-afcic-blue-deep: #1f5f99;
+    --color-afcic-orange: #ed9b40;
     --color-zinc-50: #fafafa;
     --color-zinc-100: #f5f5f5;
     --color-zinc-200: #e5e5e5;
@@ -78,6 +80,77 @@ input:focus[data-flux-control],
 textarea:focus[data-flux-control],
 select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+.admin-content [data-flux-button],
+.admin-content button {
+    transition-property: transform, box-shadow, color, background-color, border-color;
+    transition-duration: 150ms;
+    transition-timing-function: ease;
+}
+
+.admin-content [data-flux-button]:not(:disabled):hover,
+.admin-content button:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgb(28 36 48 / 14%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-content [data-flux-button],
+    .admin-content button {
+        transition-duration: 0ms;
+    }
+
+    .admin-content [data-flux-button]:not(:disabled):hover,
+    .admin-content button:not(:disabled):hover {
+        transform: none;
+    }
+}
+
+.admin-sidebar [data-flux-sidebar-group] > div:first-child {
+    color: rgb(237 155 64);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.admin-sidebar [data-test="team-switcher-trigger"] {
+    color: rgb(237 155 64);
+}
+
+.admin-sidebar [data-test="team-switcher-trigger"] span,
+.admin-sidebar [data-test="team-switcher-trigger"] svg {
+    color: rgb(237 155 64);
+}
+
+.team-switcher-menu-heading,
+.team-switcher-team > div > span:first-child,
+.team-switcher-team svg {
+    color: rgb(237 155 64);
+}
+
+.admin-sidebar [data-flux-sidebar-item] {
+    color: rgb(255 255 255);
+    font-weight: 700;
+}
+
+.admin-sidebar [data-flux-sidebar-item]:hover,
+.admin-sidebar [data-flux-sidebar-item][data-open] {
+    color: rgb(255 255 255);
+    background: rgb(62 123 180 / 55%);
+}
+
+.admin-sidebar [data-flux-sidebar-item][data-current],
+.admin-sidebar [data-flux-sidebar-item][data-active] {
+    color: rgb(255 255 255);
+    background: rgb(62 123 180);
+    border-color: rgb(122 174 221);
+}
+
+.afcic-brand,
+.afcic-brand * {
+    color: #67a82f;
+    font-weight: 800;
 }
 
 /* \[:where(&)\]:size-4 {

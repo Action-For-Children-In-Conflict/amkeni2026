@@ -10,7 +10,7 @@
             <flux:input wire:model="title" :label="__('Name')" placeholder="e.g. Food & Drink" />
 
             <div class="flex gap-2">
-                <flux:button type="submit" variant="primary" color="blue" class="cursor-pointer">
+                <flux:button type="submit" variant="primary" color="green" class="cursor-pointer">
                     {{ __('Update Category') }}
                 </flux:button>
                 <flux:button :href="route('admin.categories.index')" variant="ghost" wire:navigate class="cursor-pointer">

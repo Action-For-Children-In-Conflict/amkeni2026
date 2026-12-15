@@ -76,7 +76,7 @@
             </div>
 
             <div class="flex items-center gap-4">
-                <flux:button type="submit" variant="primary" color="blue" class="cursor-pointer">
+                <flux:button type="submit" variant="primary" color="green" class="cursor-pointer">
                     {{ __('Update Job') }}
                 </flux:button>
                 <flux:button :href="route('admin.jobs.index')" variant="ghost" wire:navigate class="cursor-pointer">

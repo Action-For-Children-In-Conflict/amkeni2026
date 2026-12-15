@@ -4,13 +4,13 @@
             Events
         </h2>
         <flux:button
-            href="{{ route('admin.events.create') }}"
+            :href="route('admin.events.create')"
             wire:navigate
-            icon="plus" {{-- Adds a 'plus' icon to the button for visual clarity --}}
-            variant="primary" {{-- Applies the primary button styling --}}
-            class="inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-800 focus:outline-none focus:border-blue-800 focus:ring focus:ring-blue-300 disabled:opacity-25 transition"
+            icon="plus"
+            variant="primary"
+            color="blue"
         >
-            Create New Event
+            {{ __('Create New Event') }}
         </flux:button>
     </div>
 
@@ -40,10 +40,26 @@
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $event->date }}</td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $event->time }}</td>
                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                            <a href="{{ route('admin.events.edit', $event) }}" class="text-indigo-600 hover:text-indigo-900 mr-4">Edit</a>
-                            <button wire:click="delete({{ $event->id }})" wire:confirm="Are you sure you want to delete this event?" class="text-red-600 hover:text-red-900">
-                                Delete
-                            </button>
+                            <flux:button
+                                :href="route('admin.events.edit', $event)"
+                                variant="ghost"
+                                color="amber"
+                                size="sm"
+                                wire:navigate
+                            >
+                                {{ __('Edit') }}
+                            </flux:button>
+                            @can('delete-content')
+                                <flux:button
+                                    wire:click="delete({{ $event->id }})"
+                                    wire:confirm="Are you sure you want to delete this event?"
+                                    variant="ghost"
+                                    color="red"
+                                    size="sm"
+                                >
+                                    {{ __('Delete') }}
+                                </flux:button>
+                            @endcan
                         </td>
                     </tr>
                 @empty

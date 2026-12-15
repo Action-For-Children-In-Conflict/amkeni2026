@@ -64,9 +64,11 @@
                             <flux:button wire:click="openViewModal({{ $contact->id }})" variant="ghost" size="sm" icon="eye" class="cursor-pointer">
                                 {{ __('View') }}
                             </flux:button>
-                            <flux:button wire:click="openDeleteModal({{ $contact->id }})" variant="ghost" color="red" size="sm" icon="trash" class="cursor-pointer">
-                                {{ __('Delete') }}
-                            </flux:button>
+                            @can('delete-content')
+                                <flux:button wire:click="openDeleteModal({{ $contact->id }})" variant="ghost" color="red" size="sm" icon="trash" class="cursor-pointer">
+                                    {{ __('Delete') }}
+                                </flux:button>
+                            @endcan
                         </td>
                     </tr>
                 @empty

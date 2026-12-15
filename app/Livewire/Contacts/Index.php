@@ -56,6 +56,8 @@ class Index extends Component
 
     public function confirmDelete(): void
     {
+        $this->authorize('delete-content');
+
         if (is_null($this->contactIdToDelete)) {
             return;
         }

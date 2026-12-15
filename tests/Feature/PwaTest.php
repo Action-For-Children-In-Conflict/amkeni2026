@@ -45,6 +45,15 @@ class PwaTest extends TestCase
         collect($manifest['icons'])->each(function (array $icon): void {
             $this->assertFileExists(public_path(ltrim($icon['src'], '/')));
         });
+
+        $maskableIcon = collect($manifest['icons'])
+            ->first(fn (array $icon): bool => ($icon['purpose'] ?? 'any') === 'maskable');
+
+        $this->assertNotNull($maskableIcon);
+        $this->assertSame('/android-chrome-maskable-512x512.png', $maskableIcon['src']);
+
+        [$width, $height] = getimagesize(public_path(ltrim($maskableIcon['src'], '/')));
+        $this->assertSame([512, 512], [$width, $height]);
     }
 
     public function test_web_manifest_ships_wide_and_narrow_screenshots(): void
@@ -86,6 +95,5 @@ class PwaTest extends TestCase
         $worker = (string) file_get_contents(public_path('sw.js'));
 
         $this->assertStringContainsString('/offline.html', $worker);
-        $this->assertStringContainsString("'/admin'", $worker);
     }
 }

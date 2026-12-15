@@ -1,15 +1,16 @@
 <?php
 
 namespace App\Livewire\Category;
+
 use App\Models\Category;
+use Flux\Concerns\InteractsWithComponents;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
-use Livewire\Attributes\Url;
-use Flux\Concerns\InteractsWithComponents;
 
 class Index extends Component
 {
-    use WithPagination, InteractsWithComponents;
+    use InteractsWithComponents, WithPagination;
 
     #[Url(history: true)]
     public string $search = '';
@@ -35,6 +36,8 @@ class Index extends Component
 
     public function confirmDelete(): void
     {
+        $this->authorize('delete-content');
+
         if (is_null($this->categoryIdToDelete)) {
             return; // Should not happen if modal is opened correctly
         }
@@ -51,7 +54,7 @@ class Index extends Component
     {
         return view('livewire.category.index', [
             'categories' => Category::query()
-                ->when($this->search, fn($query) => $query->where('title', 'like', '%' . $this->search . '%'))
+                ->when($this->search, fn ($query) => $query->where('title', 'like', '%'.$this->search.'%'))
                 ->latest()
                 ->paginate(10),
         ]);

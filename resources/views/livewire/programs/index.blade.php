@@ -35,12 +35,14 @@
                     <h3 class="text-lg font-semibold text-zinc-800 dark:text-zinc-200 mb-2">{{ $program->title }}</h3>
                   {{--   <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4 line-clamp-3">{!! $program->content !!}</p> --}}
                     <div class="mt-auto flex gap-2">
-                        <flux:button icon="pencil-square" :href="route('admin.programs.edit', $program)" variant="ghost" size="sm" wire:navigate class="cursor-pointer">
+                        <flux:button icon="pencil-square" :href="route('admin.programs.edit', $program)" variant="ghost" color="amber" size="sm" wire:navigate class="cursor-pointer">
                             {{ __('Edit') }}
                         </flux:button>
-                        <flux:button icon="trash" wire:click="openDeleteModal({{ $program->id }})" variant="ghost" color="red" size="sm" class="cursor-pointer">
-                            {{ __('Delete') }}
-                        </flux:button>
+                        @can('delete-content')
+                            <flux:button icon="trash" wire:click="openDeleteModal({{ $program->id }})" variant="ghost" color="red" size="sm" class="cursor-pointer">
+                                {{ __('Delete') }}
+                            </flux:button>
+                        @endcan
                     </div>
                 </div>
             </div>

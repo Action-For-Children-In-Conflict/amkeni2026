@@ -4,68 +4,68 @@
         @include('partials.head')
     </head>
     <body class="min-h-screen bg-white dark:bg-zinc-800">
-        <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+        <flux:sidebar sticky collapsible="mobile" class="admin-sidebar border-e border-afcic-blue-deep bg-afcic-blue-deep shadow-xl dark:border-afcic-blue-deep dark:bg-afcic-blue-deep">
             <flux:sidebar.header>
                 <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
-            <livewire:team-switcher />
+            @can('manage-content')
+                <livewire:team-switcher />
+            @endcan
 
             <flux:sidebar.nav>
                 <flux:sidebar.group :heading="__('Platform')" class="grid">
-                    <!-- Dashboard link -->
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
-                    {{-- categories link --}}
-                    <flux:sidebar.item icon="home" :href="route('admin.categories.index')" :current="request()->routeIs('admin.categories.index')" wire:navigate>
-                        {{ __('Categories') }}
-                    </flux:sidebar.item>
-                    {{-- blogs link--}}
-                    <flux:sidebar.item icon="book-open" :href="route('admin.blogs.index')" :current="request()->routeIs('admin.categories.index')" wire:navigate>
-                        {{ __('Blogs') }}
-                    </flux:sidebar.item>
-                    {{-- partners link --}}
-                    <flux:sidebar.item icon="user-plus" :href="route('admin.partners.index')" :current="request()->routeIs('admin.partners.index')" wire:navigate>
-                        {{ __('Partners') }}
-                    </flux:sidebar.item>
-                    {{-- programs link--}}
-                    <flux:sidebar.item icon="play" :href="route('admin.programs.index')" :current="request()->routeIs('admin.programs.index')" wire:navigate>
-                        {{ __('Programs') }}
-                    </flux:sidebar.item>
-                    {{-- tags link--}}
-                    <flux:sidebar.item icon="tag" :href="route('admin.tags.index')" :current="request()->routeIs('admin.tags.index')" wire:navigate>
-                        {{ __('Tags') }}
-                    </flux:sidebar.item>
-
-                    {{-- events link--}}
-                    <flux:sidebar.item icon="calendar" :href="route('admin.events.index')" :current="request()->routeIs('admin.events.index')" wire:navigate>
-                        {{ __('Events') }}
-                    </flux:sidebar.item>    
-                    {{-- publications link--}}
-                    <flux:sidebar.item icon="book-open" :href="route('admin.publications.index')" :current="request()->routeIs('admin.publications.index')" wire:navigate>
-                        {{ __('Publications') }}
-                    </flux:sidebar.item>  
-                    {{-- staff link--}}
-                    <flux:sidebar.item icon="users" :href="route('admin.staff.index')" :current="request()->routeIs('admin.staff.index')" wire:navigate>
-                        {{ __('Staff') }}
-                    </flux:sidebar.item>  
-                    {{-- testimonials link--}}
-                    <flux:sidebar.item icon="chat-bubble-left" :href="route('admin.testmonials.index')" :current="request()->routeIs('admin.testimonials.index')" wire:navigate>
-                        {{ __('Success Stories') }}
-                    </flux:sidebar.item>
-
-                    {{-- careers / jobs link--}}
-                    <flux:sidebar.item icon="briefcase" :href="route('admin.jobs.index')" :current="request()->routeIs('admin.jobs.*')" wire:navigate>
-                        {{ __('Careers') }}
-                    </flux:sidebar.item>
-                    {{-- contact enquiries link --}}
-                    <flux:sidebar.item icon="envelope" :href="route('admin.contacts.index')" :current="request()->routeIs('admin.contacts.index')" wire:navigate>
-                        {{ __('Enquiries') }}
-                    </flux:sidebar.item>
-                    
                 </flux:sidebar.group>
+
+                @can('manage-content')
+                    <flux:sidebar.group :heading="__('Content')" class="grid">
+                        <flux:sidebar.item icon="home" :href="route('admin.categories.index')" :current="request()->routeIs('admin.categories.*')" wire:navigate>
+                            {{ __('Categories') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="book-open" :href="route('admin.blogs.index')" :current="request()->routeIs('admin.blogs.*')" wire:navigate>
+                            {{ __('Blogs') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="user-plus" :href="route('admin.partners.index')" :current="request()->routeIs('admin.partners.*')" wire:navigate>
+                            {{ __('Partners') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="play" :href="route('admin.programs.index')" :current="request()->routeIs('admin.programs.*')" wire:navigate>
+                            {{ __('Programs') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="tag" :href="route('admin.tags.index')" :current="request()->routeIs('admin.tags.*')" wire:navigate>
+                            {{ __('Tags') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="calendar" :href="route('admin.events.index')" :current="request()->routeIs('admin.events.*')" wire:navigate>
+                            {{ __('Events') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="book-open" :href="route('admin.publications.index')" :current="request()->routeIs('admin.publications.*')" wire:navigate>
+                            {{ __('Publications') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="users" :href="route('admin.staff.index')" :current="request()->routeIs('admin.staff.*')" wire:navigate>
+                            {{ __('Staff') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="chat-bubble-left" :href="route('admin.testmonials.index')" :current="request()->routeIs('admin.testmonials.*')" wire:navigate>
+                            {{ __('Success Stories') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="briefcase" :href="route('admin.jobs.index')" :current="request()->routeIs('admin.jobs.*')" wire:navigate>
+                            {{ __('Careers') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="envelope" :href="route('admin.contacts.index')" :current="request()->routeIs('admin.contacts.*')" wire:navigate>
+                            {{ __('Enquiries') }}
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endcan
+
+                @can('manage-users')
+                    <flux:sidebar.group :heading="__('Administration')" class="grid">
+                        <flux:sidebar.item icon="user-group" :href="route('admin.users.index')" :current="request()->routeIs('admin.users.*')" wire:navigate>
+                            {{ __('Manage Users') }}
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endcan
             </flux:sidebar.nav>
 
             <flux:spacer />

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\ContactType;
+use App\Enums\UserRole;
 use App\Livewire\Contacts\Index;
 use App\Mail\ContactSubmission;
 use App\Models\Contact;
@@ -100,7 +101,7 @@ class ContactFormTest extends TestCase
 
     public function test_admin_can_see_and_search_enquiries(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => UserRole::Admin->value]);
 
         Contact::factory()->create([
             'type' => ContactType::Partner,

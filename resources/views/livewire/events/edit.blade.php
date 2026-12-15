@@ -43,7 +43,7 @@
                 Cancel
             </flux:button>
 
-            <flux:button type="submit" variant="primary" class="bg-blue-600 hover:bg-blue-700 active:bg-blue-800">
+            <flux:button type="submit" variant="primary" color="green">
                 Update Event
             </flux:button>
         </div>

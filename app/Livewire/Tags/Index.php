@@ -11,6 +11,7 @@ class Index extends Component
     use WithPagination;
 
     public $search = '';
+
     public $tagIdBeingDeleted = null;
 
     public function openDeleteModal($id)
@@ -21,6 +22,8 @@ class Index extends Component
 
     public function confirmDelete()
     {
+        $this->authorize('delete-content');
+
         Tag::find($this->tagIdBeingDeleted)?->delete();
         $this->dispatch('modal-close', name: 'delete-tag');
         $this->tagIdBeingDeleted = null;
@@ -30,7 +33,7 @@ class Index extends Component
     public function render()
     {
         return view('livewire.tags.index', [
-            'tags' => Tag::where('title', 'like', '%' . $this->search . '%')
+            'tags' => Tag::where('title', 'like', '%'.$this->search.'%')
                 ->withCount('programs')
                 ->latest()
                 ->paginate(10),

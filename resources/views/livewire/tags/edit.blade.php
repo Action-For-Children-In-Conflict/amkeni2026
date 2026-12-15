@@ -15,7 +15,7 @@
             <div class="flex gap-2">
                 <flux:spacer />
                 <flux:button :href="route('admin.tags.index')" variant="ghost" wire:navigate>{{ __('Cancel') }}</flux:button>
-                <flux:button type="submit" variant="primary" color="blue">
+                <flux:button type="submit" variant="primary" color="green">
                     {{ __('Update Tag') }}
                 </flux:button>
             </div>

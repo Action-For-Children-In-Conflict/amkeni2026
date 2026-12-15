@@ -66,21 +66,29 @@
                     <div class="flex items-center justify-center gap-3">
 
                         <!-- Edit Button -->
-                        <a 
-                            href="{{ route('admin.categories.edit', $category->id) }}" 
+                        <flux:button
+                            :href="route('admin.categories.edit', $category->id)"
+                            variant="ghost"
+                            color="amber"
+                            icon="pencil-square"
+                            size="sm"
                             wire:navigate
-                            class="p-2 rounded-lg bg-blue-100 hover:bg-blue-200 transition cursor-pointer" 
-                            title="{{ __('Edit') }}"
-                        >
-                            <flux:icon icon="pencil-square" variant="mini" class="w-5 h-5 text-blue-600" />
-                        </a>
+                            :aria-label="__('Edit')"
+                            :title="__('Edit')"
+                        />
 
                         <!-- Delete Button -->
-                        <button
-                            wire:click.stop="openDeleteModal({{ $category->id }})"
-                            class="p-2 rounded-lg bg-red-100 hover:bg-red-200 transition cursor-pointer" title="{{ __('Delete') }}">
-                            <flux:icon icon="trash" variant="mini" class="w-5 h-5 text-red-600" />
-                        </button>
+                        @can('delete-content')
+                            <flux:button
+                                wire:click.stop="openDeleteModal({{ $category->id }})"
+                                variant="ghost"
+                                color="red"
+                                icon="trash"
+                                size="sm"
+                                :aria-label="__('Delete')"
+                                :title="__('Delete')"
+                            />
+                        @endcan
 
                     </div>
                 </td>

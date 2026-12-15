@@ -56,12 +56,14 @@
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                             <div class="flex justify-end gap-2">
-                                <flux:button icon="pencil-square" :href="route('admin.staff.edit', $member)" variant="ghost" size="sm" wire:navigate class="cursor-pointer">
+                                <flux:button icon="pencil-square" :href="route('admin.staff.edit', $member)" variant="ghost" color="amber" size="sm" wire:navigate class="cursor-pointer">
                                     {{ __('Edit') }}
                                 </flux:button>
-                                <flux:button icon="trash" wire:click="openDeleteModal({{ $member->id }})" variant="ghost" color="red" size="sm" class="cursor-pointer">
-                                    {{ __('Delete') }}
-                                </flux:button>
+                                @can('delete-content')
+                                    <flux:button icon="trash" wire:click="openDeleteModal({{ $member->id }})" variant="ghost" color="red" size="sm" class="cursor-pointer">
+                                        {{ __('Delete') }}
+                                    </flux:button>
+                                @endcan
                             </div>
                         </td>
                     </tr>

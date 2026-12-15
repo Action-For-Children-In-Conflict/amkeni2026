@@ -12,7 +12,7 @@
                 <!-- main column -->
                 <div class="col-lg-8">
                     <img src="{{ asset('frontend/images/trc/majengo.jpeg') }}" alt="Temporary Rescue Center"
-                        class="article-cover">
+                        class="article-cover" loading="lazy" decoding="async">
 
                     <h1 class="article-title">Working Children Center(OVPC)-Outreach Programme for Vulnerable Children</h1>
                     <div class="article-meta">Majengo, Thika</div>

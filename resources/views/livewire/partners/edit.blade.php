@@ -37,7 +37,7 @@
             <x-quill-editor property="content" label="Description" />
 
             <div class="flex items-center gap-4">
-                <flux:button type="submit" variant="primary" color="blue" class="cursor-pointer">
+                <flux:button type="submit" variant="primary" color="green" class="cursor-pointer">
                     {{ __('Update Partner') }}
                 </flux:button>
                 <flux:button :href="route('admin.partners.index')" variant="ghost" wire:navigate class="cursor-pointer">

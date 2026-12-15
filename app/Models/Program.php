@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Facades\Cache;
 
 // fillables
 #[Fillable(['title', 'slug', 'content', 'user_id', 'tag_id', 'image_url', 'description'])]
@@ -14,6 +15,12 @@ class Program extends Model
 {
     /** @use HasFactory<ProgramFactory> */
     use HasFactory;
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget('frontend.nav-programs'));
+        static::deleted(fn () => Cache::forget('frontend.nav-programs'));
+    }
 
     // Define the relationship with the User model
     public function user()

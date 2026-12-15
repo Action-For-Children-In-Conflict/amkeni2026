@@ -19,6 +19,8 @@ class Index extends Component
 
     public function delete($id)
     {
+        $this->authorize('delete-content');
+
         Event::findOrFail($id)->delete();
     }
 
@@ -26,9 +28,9 @@ class Index extends Component
     {
         return view('livewire.events.index', [
             'events' => Event::query()
-                ->where('title', 'like', '%' . $this->search . '%')
+                ->where('title', 'like', '%'.$this->search.'%')
                 ->latest()
-                ->paginate(10)
+                ->paginate(10),
         ]);
     }
 }

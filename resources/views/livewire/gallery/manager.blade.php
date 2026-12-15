@@ -51,11 +51,13 @@
 
                         <div class="flex items-center justify-between">
                             <span class="text-xs text-zinc-500">{{ __('Saved automatically') }}</span>
-                            <flux:button size="sm" variant="danger" icon="trash"
-                                wire:click="deleteImage({{ $image->id }})"
-                                wire:confirm="{{ __('Delete this gallery image?') }}">
-                                {{ __('Delete') }}
-                            </flux:button>
+                            @can('delete-content')
+                                <flux:button size="sm" variant="danger" icon="trash"
+                                    wire:click="deleteImage({{ $image->id }})"
+                                    wire:confirm="{{ __('Delete this gallery image?') }}">
+                                    {{ __('Delete') }}
+                                </flux:button>
+                            @endcan
                         </div>
                     </div>
                 </div>

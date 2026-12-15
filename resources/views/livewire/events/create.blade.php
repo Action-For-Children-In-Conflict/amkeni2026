@@ -40,8 +40,8 @@
                 Cancel
             </flux:button>
 
-            <flux:button type="submit" variant="primary" class="bg-blue-600 hover:bg-blue-700 active:bg-blue-800">
-                Create Event
+            <flux:button type="submit" variant="primary" color="blue">
+                {{ __('Create Event') }}
             </flux:button>
         </div>
     </form>

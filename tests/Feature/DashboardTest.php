@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\UserRole;
 use App\Livewire\Dashboard\Statistics;
 use App\Models\Program;
 use App\Models\Tag;
@@ -33,18 +34,19 @@ class DashboardTest extends TestCase
     public function test_authenticated_users_can_visit_the_dashboard(): void
     {
         $user = User::factory()->create();
-        $team = $user->currentTeam;
 
         $response = $this
             ->actingAs($user)
-            ->get(route('dashboard'));
+            ->get(route('dashboard', ['current_team' => $user->currentTeam->slug]));
 
-        $response->assertOk();
+        $response->assertOk()
+            ->assertDontSee('Blog Posts')
+            ->assertDontSee('A live overview');
     }
 
     public function test_dashboard_displays_statistics_for_every_model(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => UserRole::Admin->value]);
 
         $response = $this
             ->actingAs($user)
@@ -74,7 +76,7 @@ class DashboardTest extends TestCase
 
     public function test_dashboard_statistics_count_records_created_this_month(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => UserRole::Admin->value]);
 
         $tag = Tag::create([
             'title' => 'Feeding',
@@ -90,7 +92,8 @@ class DashboardTest extends TestCase
             'content' => '<p>Meals for children.</p>',
         ]);
 
-        Livewire::test(Statistics::class)
+        Livewire::actingAs($user)
+            ->test(Statistics::class)
             ->assertViewHas('contentTotal', 2)
             ->assertViewHas('contentStats', function (array $stats): bool {
                 $programs = collect($stats)->firstWhere('label', __('Programs'));

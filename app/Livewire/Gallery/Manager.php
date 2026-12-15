@@ -84,6 +84,8 @@ class Manager extends Component
 
     public function deleteImage(int $imageId): void
     {
+        $this->authorize('delete-content');
+
         $image = $this->galleryable()->galleryImages()->findOrFail($imageId);
 
         Storage::disk('public')->delete($image->image_url);

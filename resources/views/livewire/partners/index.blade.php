@@ -39,12 +39,14 @@
                     </a>
                 @endif
                 <div class="flex gap-2 mt-auto">
-                    <flux:button icon="pencil-square" :href="route('admin.partners.edit', $partner)" variant="ghost" size="sm" wire:navigate class="cursor-pointer">
+                    <flux:button icon="pencil-square" :href="route('admin.partners.edit', $partner)" variant="ghost" color="amber" size="sm" wire:navigate class="cursor-pointer">
                         {{ __('Edit') }}
                     </flux:button>
-                    <flux:button icon="trash" wire:click="openDeleteModal({{ $partner->id }})" variant="ghost" color="red" size="sm" class="cursor-pointer">
-                        {{ __('Delete') }}
-                    </flux:button>
+                    @can('delete-content')
+                        <flux:button icon="trash" wire:click="openDeleteModal({{ $partner->id }})" variant="ghost" color="red" size="sm" class="cursor-pointer">
+                            {{ __('Delete') }}
+                        </flux:button>
+                    @endcan
                 </div>
             </flux:card>
         @empty

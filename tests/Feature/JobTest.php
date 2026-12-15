@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\UserRole;
 use App\Livewire\Jobs\Create;
 use App\Livewire\Jobs\Edit;
 use App\Livewire\Jobs\Index;
@@ -63,7 +64,7 @@ class JobTest extends TestCase
 
     public function test_admin_can_create_a_job(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => UserRole::Admin->value]);
 
         $this->actingAs($user);
 
@@ -88,7 +89,7 @@ class JobTest extends TestCase
 
     public function test_job_creation_validates_required_fields(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs(User::factory()->create(['role' => UserRole::Admin->value]));
 
         Livewire::test(Create::class)
             ->call('saveJob')
@@ -99,7 +100,7 @@ class JobTest extends TestCase
 
     public function test_admin_can_update_a_job_and_remove_its_document(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => UserRole::Admin->value]);
         $job = Job::factory()->create([
             'user_id' => $user->id,
             'title' => 'Old title',
@@ -132,7 +133,7 @@ class JobTest extends TestCase
 
     public function test_job_forms_share_the_same_rich_text_editor(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => UserRole::Admin->value]);
         $job = Job::factory()->create(['content' => '<p>Existing content.</p>']);
 
         $this->actingAs($user);
@@ -153,9 +154,9 @@ class JobTest extends TestCase
         }
     }
 
-    public function test_admin_can_delete_a_job(): void
+    public function test_super_admin_can_delete_a_job(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role' => UserRole::SuperAdmin->value]);
         $job = Job::factory()->create(['user_id' => $user->id]);
 
         $this->actingAs($user);

@@ -112,13 +112,13 @@ new class extends Component {
             />
         </flux:button>
 
-        <flux:menu class="min-w-56">
-            <flux:menu.heading>{{ __('Teams') }}</flux:menu.heading>
+        <flux:menu class="team-switcher-menu min-w-56">
+            <flux:menu.heading class="team-switcher-menu-heading">{{ __('Teams') }}</flux:menu.heading>
 
             @foreach ($this->teams() as $team)
                 <flux:menu.item
                     wire:click="switchTeam('{{ $team->slug }}')"
-                    class="cursor-pointer"
+                    class="cursor-pointer team-switcher-team"
                     data-test="team-switcher-item"
                 >
                     <div class="flex w-full items-center justify-between">

@@ -72,7 +72,8 @@
         <div class="container container-narrow">
             <a class="navbar-brand" href="{{ route('home') }}" aria-label="Action for Children in Conflict — home">
                 <img src="{{ asset('images/assets/logo.png') }}" alt="AfCiC logo" class="navbar-logo"
-                    style="max-height: 38px; width: auto; object-fit: contain;">
+                    style="max-height: 38px; width: auto; object-fit: contain;" width="38" height="38"
+                    fetchpriority="high" decoding="async">
                 <span class="navbar-brand-name">
                     <span>Action for Children</span>
                     <span class="navbar-brand-name-accent">in Conflict</span>
@@ -281,7 +282,7 @@
         </div>
     </footer>
 
-    <script src="{{ asset('frontend/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('frontend/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
 
     <script>
         // Count-up animation for stat figures, triggered once each enters view.
@@ -423,10 +424,10 @@
         // opened offline. Skipped on insecure origins (http) where it cannot run.
         if ('serviceWorker' in navigator && window.isSecureContext) {
             window.addEventListener('load', function() {
-                navigator.serviceWorker.register('{{ asset('sw.js') }}', {
+                navigator.serviceWorker.register('/sw.js', {
                     scope: '/'
-                }).catch(function() {
-                    // Registration is optional; never block the page on failure.
+                }).catch(function(error) {
+                    console.warn('AfCiC offline support could not be enabled.', error);
                 });
             });
         }

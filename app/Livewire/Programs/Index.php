@@ -11,6 +11,7 @@ class Index extends Component
     use WithPagination;
 
     public $search = '';
+
     public $programIdBeingDeleted = null;
 
     public function openDeleteModal($id)
@@ -21,6 +22,8 @@ class Index extends Component
 
     public function confirmDelete()
     {
+        $this->authorize('delete-content');
+
         if ($this->programIdBeingDeleted) {
             Program::find($this->programIdBeingDeleted)?->delete();
             session()->flash('danger', __('Program deleted successfully.'));
@@ -34,7 +37,7 @@ class Index extends Component
     {
         return view('livewire.programs.index', [
             'programs' => Program::query()
-                ->when($this->search, fn($query) => $query->where('title', 'like', '%' . $this->search . '%'))
+                ->when($this->search, fn ($query) => $query->where('title', 'like', '%'.$this->search.'%'))
                 ->latest()
                 ->paginate(12),
         ]);

@@ -63,7 +63,7 @@
             <flux:spacer />
             <flux:button :href="route('admin.programs.index')" variant="ghost" wire:navigate>{{ __('Cancel') }}
             </flux:button>
-            <flux:button type="submit" variant="primary" color="blue">{{ __('Update Program') }}</flux:button>
+            <flux:button type="submit" variant="primary" color="green">{{ __('Update Program') }}</flux:button>
         </div>
     </form>
 

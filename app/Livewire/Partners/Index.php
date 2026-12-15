@@ -3,13 +3,13 @@
 namespace App\Livewire\Partners;
 
 use App\Models\Partner;
+use Flux\Concerns\InteractsWithComponents;
 use Livewire\Component;
 use Livewire\WithPagination;
-use Flux\Concerns\InteractsWithComponents;
 
 class Index extends Component
 {
-    use WithPagination, InteractsWithComponents;
+    use InteractsWithComponents, WithPagination;
 
     public $search = '';
 
@@ -29,6 +29,8 @@ class Index extends Component
 
     public function confirmDelete(): void
     {
+        $this->authorize('delete-content');
+
         if (is_null($this->partnerIdToDelete)) {
             return;
         }
@@ -44,7 +46,7 @@ class Index extends Component
     public function render()
     {
         return view('livewire.partners.index', [
-            'partners' => Partner::where('name', 'like', '%' . $this->search . '%')
+            'partners' => Partner::where('name', 'like', '%'.$this->search.'%')
                 ->with('user')
                 ->latest()
                 ->paginate(12),

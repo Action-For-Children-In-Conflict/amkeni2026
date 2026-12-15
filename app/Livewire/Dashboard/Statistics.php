@@ -30,7 +30,7 @@ class Statistics extends Component
      *
      * @return array<int, array{label: string, count: int, this_month: int, icon: string, route: string|null}>
      */
-    public function contentStatistics(): array
+    protected function contentStatistics(): array
     {
         return [
             $this->statistic(__('Programs'), Program::class, 'play', 'admin.programs.index'),
@@ -52,7 +52,7 @@ class Statistics extends Component
      *
      * @return array<int, array{label: string, count: int, this_month: int, icon: string, route: string|null}>
      */
-    public function platformStatistics(): array
+    protected function platformStatistics(): array
     {
         return [
             $this->statistic(__('Users'), User::class, 'user'),
@@ -71,6 +71,8 @@ class Statistics extends Component
 
     public function render(): View
     {
+        $this->authorize('manage-content');
+
         $content = $this->contentStatistics();
 
         return view('livewire.dashboard.statistics', [

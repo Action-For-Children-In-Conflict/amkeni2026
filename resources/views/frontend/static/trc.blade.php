@@ -12,7 +12,7 @@
                 <!-- main column -->
                 <div class="col-lg-8">
                     <img src="{{ asset('frontend/images/trc/trc3.jpeg') }}" alt="Temporary Rescue Center"
-                        class="article-cover">
+                        class="article-cover" loading="lazy" decoding="async">
 
                     <h1 class="article-title">Temporary Rescue Center</h1>
                     <div class="article-meta">Karibaribi, Thika</div>
