@@ -37,10 +37,15 @@ class AppServiceProvider extends ServiceProvider
 
         // Share all programs with the frontend layout (used by the navbar dropdown)
         View::composer('frontend.layouts.base', function ($view): void {
-            $view->with('navPrograms', Cache::remember('frontend.nav-programs', now()->addMinutes(30), fn () => Program::query()
-                ->select('id', 'title', 'slug')
+            $view->with('navPrograms', Cache::remember('frontend.nav-programs.v2', now()->addMinutes(30), fn (): array => Program::query()
+                ->select('title', 'slug')
                 ->latest()
-                ->get()));
+                ->get()
+                ->map(fn (Program $program): array => [
+                    'title' => $program->title,
+                    'slug' => $program->slug,
+                ])
+                ->all()));
         });
 
         // Share the partner directory with the detail-page partner card

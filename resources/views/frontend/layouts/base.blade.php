@@ -106,7 +106,7 @@
                             </li>
                             @forelse ($navPrograms as $navProgram)
                                 <li><a class="dropdown-item"
-                                        href="{{ route('programs.show', $navProgram->slug) }}">{{ $navProgram->title }}</a>
+                                        href="{{ route('programs.show', $navProgram['slug']) }}">{{ $navProgram['title'] }}</a>
                                 </li>
                             @empty
                                 <li><span class="dropdown-item text-muted">No programs yet</span></li>

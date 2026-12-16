@@ -18,8 +18,8 @@ class Program extends Model
 
     protected static function booted(): void
     {
-        static::saved(fn () => Cache::forget('frontend.nav-programs'));
-        static::deleted(fn () => Cache::forget('frontend.nav-programs'));
+        static::saved(fn () => Cache::forget('frontend.nav-programs.v2'));
+        static::deleted(fn () => Cache::forget('frontend.nav-programs.v2'));
     }
 
     // Define the relationship with the User model
