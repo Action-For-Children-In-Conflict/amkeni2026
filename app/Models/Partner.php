@@ -17,8 +17,8 @@ class Partner extends Model
 
     protected static function booted(): void
     {
-        static::saved(fn () => Cache::forget('frontend.partner-directory'));
-        static::deleted(fn () => Cache::forget('frontend.partner-directory'));
+        static::saved(fn () => Cache::forget('frontend.partner-directory.v2'));
+        static::deleted(fn () => Cache::forget('frontend.partner-directory.v2'));
     }
 
     // Define the relationship with the User model

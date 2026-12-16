@@ -50,10 +50,15 @@ class AppServiceProvider extends ServiceProvider
 
         // Share the partner directory with the detail-page partner card
         View::composer('frontend.inc.partnersCard', function ($view): void {
-            $view->with('partners', Cache::remember('frontend.partner-directory', now()->addMinutes(30), fn () => Partner::query()
-                ->select('id', 'name', 'website_url')
+            $view->with('partners', Cache::remember('frontend.partner-directory.v2', now()->addMinutes(30), fn (): array => Partner::query()
+                ->select('name', 'website_url')
                 ->latest()
-                ->get()));
+                ->get()
+                ->map(fn (Partner $partner): array => [
+                    'name' => $partner->name,
+                    'website_url' => $partner->website_url,
+                ])
+                ->all()));
         });
     }
 

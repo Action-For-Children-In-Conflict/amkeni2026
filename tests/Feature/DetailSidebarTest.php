@@ -10,6 +10,7 @@ use App\Models\Tag;
 use App\Models\Testmonial;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 class DetailSidebarTest extends TestCase
@@ -95,6 +96,7 @@ class DetailSidebarTest extends TestCase
             'image_url' => 'partners/example.png',
             'content' => 'Partner details.',
         ]);
+        Cache::put('frontend.partner-directory', 'stale-cache-value');
 
         $this->get(route('trc'))
             ->assertOk()
